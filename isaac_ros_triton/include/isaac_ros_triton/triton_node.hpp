@@ -80,6 +80,7 @@ private:
   const uint32_t num_concurrent_requests_;
   const StringList model_repository_paths_;
   const bool enable_triton_logging_;
+  const bool enable_gpu_metrics_;
   const bool enable_strict_model_;
 
   const StringList input_tensor_names_;

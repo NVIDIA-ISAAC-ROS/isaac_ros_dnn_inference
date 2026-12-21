@@ -618,7 +618,17 @@ void TensorRTNode::SetupBindings()
   }
 }
 
-TensorRTNode::~TensorRTNode() {}
+TensorRTNode::~TensorRTNode()
+{
+  // enqueueV3 is asynchronous. Complete outstanding work before releasing its context.
+  if (cuda_stream_) {
+    const auto status = cudaStreamSynchronize(*cuda_stream_);
+    if (status != cudaSuccess) {
+      RCLCPP_ERROR(get_logger(), "TensorRT shutdown synchronization failed: %s",
+        cudaGetErrorString(status));
+    }
+  }
+}
 
 }  // namespace dnn_inference
 }  // namespace isaac_ros

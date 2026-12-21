@@ -38,6 +38,11 @@ def generate_launch_description():
             default_value='0',
             description='The maximum allowed batch size of the model'),
         DeclareLaunchArgument(
+            'enable_gpu_metrics',
+            default_value='false',
+            choices=['true', 'false'],
+            description='Enable Triton GPU utilization, memory, power, and energy telemetry'),
+        DeclareLaunchArgument(
             'input_tensor_names',
             default_value='["input_tensor"]',
             description='A list of tensor names to bound to the specified input binding names'),
@@ -59,6 +64,7 @@ def generate_launch_description():
     model_name = LaunchConfiguration('model_name')
     model_repository_paths = LaunchConfiguration('model_repository_paths')
     max_batch_size = LaunchConfiguration('max_batch_size')
+    enable_gpu_metrics = LaunchConfiguration('enable_gpu_metrics')
     input_tensor_names = LaunchConfiguration('input_tensor_names')
     input_binding_names = LaunchConfiguration('input_binding_names')
     output_tensor_names = LaunchConfiguration('output_tensor_names')
@@ -72,6 +78,7 @@ def generate_launch_description():
             'model_name': model_name,
             'model_repository_paths': model_repository_paths,
             'max_batch_size': max_batch_size,
+            'enable_gpu_metrics': enable_gpu_metrics,
             'input_binding_names': input_binding_names,
             'output_binding_names': output_binding_names,
             'input_tensor_names': input_tensor_names,
