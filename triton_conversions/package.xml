@@ -17,7 +17,7 @@
    limitations under the License.
   -->
   <name>triton_conversions</name>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
   <description>
     Header-only converter between tensor_msgs/ExperimentalTensor (DLPack-aligned,
     backed by rosidl::Buffer) and Triton in-process C-API tensors (device pointer

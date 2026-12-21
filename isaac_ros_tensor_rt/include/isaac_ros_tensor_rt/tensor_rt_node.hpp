@@ -103,16 +103,16 @@ private:
 
   rclcpp::Publisher<isaac_ros_tensor_msgs::msg::TensorList>::SharedPtr output_pub_;
 
-  // TensorRT inference engine
-  std::unique_ptr<nvinfer1::ICudaEngine> cuda_engine_;
+  // Members are destroyed in reverse order: context, engine, runtime, stream.
+  // TensorRT factory objects must outlive the objects they create.
+  ::nvidia::isaac_ros::common::CudaStreamPtr cuda_stream_;
   std::unique_ptr<nvinfer1::IRuntime> runtime_;
+  std::unique_ptr<nvinfer1::ICudaEngine> cuda_engine_;
   std::unique_ptr<nvinfer1::IExecutionContext> context_;
 
   // Binding information
   std::unordered_map<std::string, size_t> output_binding_infos_;
   std::unordered_map<std::string, nvinfer1::Dims> input_binding_dims_;
-
-  ::nvidia::isaac_ros::common::CudaStreamPtr cuda_stream_;
 };
 
 }  // namespace dnn_inference

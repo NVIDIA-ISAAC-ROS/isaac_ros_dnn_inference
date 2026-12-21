@@ -212,6 +212,7 @@ TritonNode::TritonNode(const rclcpp::NodeOptions & options)
   num_concurrent_requests_((uint32_t)declare_parameter<uint16_t>("num_concurrent_requests", 10)),
   model_repository_paths_(declare_parameter<StringList>("model_repository_paths", StringList())),
   enable_triton_logging_(declare_parameter<bool>("enable_triton_logging", true)),
+  enable_gpu_metrics_(declare_parameter<bool>("enable_gpu_metrics", false)),
   enable_strict_model_(declare_parameter<bool>("enable_strict_model", false)),
   input_tensor_names_(declare_parameter<StringList>("input_tensor_names", StringList())),
   input_binding_names_(declare_parameter<StringList>("input_binding_names", StringList())),
@@ -426,6 +427,7 @@ bool TritonNode::InitializeTritonServer()
     TRITONSERVER_ServerOptionsSetLogInfo(server_options, enable_triton_logging_);
     TRITONSERVER_ServerOptionsSetStrictModelConfig(server_options, enable_strict_model_);
     TRITONSERVER_ServerOptionsSetServerId(server_options, "isaac_ros_triton_server");
+    TRITONSERVER_ServerOptionsSetGpuMetrics(server_options, enable_gpu_metrics_);
 
     std::string effective_backend_dir = backend_directory_;
     if (effective_backend_dir.empty()) {

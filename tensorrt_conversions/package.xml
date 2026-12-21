@@ -17,7 +17,7 @@
    limitations under the License.
   -->
   <name>tensorrt_conversions</name>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
   <description>
     Header-only converter between tensor_msgs/ExperimentalTensor (DLPack-aligned,
     backed by rosidl::Buffer) and TensorRT device bindings (device pointer +
